@@ -1,0 +1,281 @@
+:root {
+  color-scheme: light;
+  --ink: #143e37;
+  --paper: #f8f6ed;
+  --line: #c6cfc0;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font:
+    1rem/1.5 "Trebuchet MS",
+    Arial,
+    sans-serif;
+}
+a {
+  color: inherit;
+}
+h1,
+h2,
+p {
+  margin: 0 0 1rem;
+}
+h1,
+.cover h1 {
+  font-family: Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+h1 {
+  font-size: clamp(2.6rem, 6vw, 4.5rem);
+  margin-bottom: 2rem;
+}
+button,
+input {
+  font: inherit;
+}
+button {
+  background: var(--ink);
+  color: white;
+  border: 0;
+  border-radius: 0.5rem;
+  padding: 0.8rem 1.4rem;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.7;
+}
+:focus-visible {
+  outline: 3px solid #bc5e19;
+  outline-offset: 4px;
+}
+.entry {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+}
+.cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at center, #f2c55d 0 35%, transparent 35.3%),
+    repeating-radial-gradient(
+      circle at center,
+      transparent 0 58px,
+      #e4b74c 59px 60px
+    ),
+    #f5cc6e;
+  overflow: hidden;
+  padding: 3rem;
+}
+.cover h1 {
+  font-size: clamp(4rem, 9vw, 9rem);
+  margin: 0.5rem 0;
+}
+.cover p {
+  font-weight: bold;
+  letter-spacing: 0.09em;
+}
+.ball {
+  width: 5rem;
+  aspect-ratio: 1;
+  border: 4px solid var(--ink);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #fff8e6 0 16%, var(--ink) 17% 23%, transparent 24%),
+    linear-gradient(#e67348 0 47%, var(--ink) 48% 52%, #fff8e6 53%);
+}
+.login {
+  margin: auto;
+  width: min(78%, 22rem);
+  display: grid;
+  gap: 1.2rem;
+  padding: 2.5rem 0;
+}
+.login h2 {
+  font:
+    2.5rem Georgia,
+    serif;
+  margin: 0;
+}
+label {
+  display: grid;
+  gap: 0.4rem;
+  font-weight: 600;
+}
+input {
+  width: 100%;
+  border: 1px solid #94a499;
+  background: white;
+  padding: 0.7rem 0.8rem;
+  border-radius: 0.4rem;
+}
+small {
+  font:
+    0.78rem/1.5 ui-monospace,
+    monospace;
+  color: #426051;
+}
+header {
+  border-bottom: 1px solid var(--line);
+}
+.bar,
+.field {
+  max-width: 1160px;
+  padding: 0 clamp(1rem, 4vw, 3rem);
+  margin: auto;
+}
+.bar {
+  min-height: 4.8rem;
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 4vw, 3rem);
+}
+.bar strong {
+  font:
+    bold 1.6rem Georgia,
+    serif;
+}
+nav {
+  display: flex;
+  gap: 1.2rem;
+}
+nav a {
+  text-decoration: none;
+  padding: 0.35rem 0;
+  border-bottom: 2px solid transparent;
+}
+nav a[aria-current] {
+  border-color: var(--ink);
+  font-weight: bold;
+}
+.bar form {
+  margin-left: auto;
+}
+.quiet {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 0.4rem 0.75rem;
+}
+.field {
+  padding-top: clamp(2rem, 5vw, 4rem);
+  padding-bottom: 4rem;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr));
+  gap: 1.2rem;
+}
+.card,
+.details {
+  display: block;
+  background: #fffdf5;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  overflow: hidden;
+  text-decoration: none;
+}
+.card:hover {
+  border-color: var(--ink);
+}
+.plate {
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background:
+    radial-gradient(ellipse closest-side, #f2f1d9 0 72%, transparent 73%),
+    #e1ead9;
+}
+.card:nth-child(3n + 2) .plate {
+  background-color: #f5e1ca;
+}
+.card:nth-child(3n) .plate {
+  background-color: #dce8ea;
+}
+.plate img {
+  width: 100%;
+  height: 10rem;
+  object-fit: contain;
+}
+.caption {
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.caption h2 {
+  font-size: 1.35rem;
+  margin: 0;
+}
+.caption h2,
+.details h1,
+.details li {
+  text-transform: capitalize;
+}
+.featured {
+  max-width: 31rem;
+}
+.featured img,
+.details img {
+  height: clamp(12rem, 32vw, 21rem);
+}
+.back {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+}
+.details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.details section {
+  padding: clamp(1.5rem, 5vw, 4rem);
+}
+.details h1 {
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  margin: 0.6rem 0 2rem;
+}
+.details li {
+  margin: 0.4rem 0;
+}
+@media (max-width: 620px) {
+  .entry,
+  .details {
+    grid-template-columns: 1fr;
+  }
+  .entry {
+    grid-template-rows: auto 1fr;
+  }
+  .cover {
+    padding: 1.4rem;
+  }
+  .ball {
+    width: 3rem;
+  }
+  .cover p {
+    margin: 0;
+  }
+  .bar {
+    gap: 0.7rem;
+  }
+  .bar strong {
+    font-size: 1.25rem;
+  }
+  nav {
+    gap: 0.65rem;
+  }
+  .quiet {
+    padding: 0.4rem;
+  }
+  .login {
+    width: min(88%, 22rem);
+  }
+}
