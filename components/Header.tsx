@@ -8,6 +8,9 @@ export default function Header() {
   const random =
     path === "/random-pokemon" ||
     (path === "/pokemon-details" && from === "random");
+  const favourite =
+    path === "/favourite-pokemon" ||
+    (path === "/pokemon-details" && from === "favourite");
   return (
     <header>
       <div className="bar">
@@ -21,9 +24,15 @@ export default function Header() {
           </a>
           <Link
             href="/pokemon-list"
-            aria-current={!random ? "location" : undefined}
+            aria-current={!random && !favourite ? "location" : undefined}
           >
             Pokémons
+          </Link>
+          <Link
+            href="/favourite-pokemon"
+            aria-current={favourite ? "location" : undefined}
+          >
+            Favourite
           </Link>
         </nav>
         <form action={logout}>

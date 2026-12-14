@@ -21,5 +21,11 @@ export function proxy(request: NextRequest) {
   );
 }
 export const config = {
-  matcher: ["/", "/random-pokemon", "/pokemon-list", "/pokemon-details"],
+  matcher: [
+    "/",
+    "/random-pokemon",
+    "/pokemon-list",
+    "/favourite-pokemon",
+    "/pokemon-details",
+  ],
 };
