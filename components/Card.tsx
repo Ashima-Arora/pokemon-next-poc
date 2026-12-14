@@ -7,16 +7,14 @@ export default function Card({
   from,
 }: {
   entry: Entry;
-  from: "list" | "random";
+  from: "list" | "random" | "favourite";
 }) {
   return (
-    // console.log("Card render", id, name, from),
     <Link
       className="card"
       prefetch={false}
       href={`/pokemon-details?id=${id}&from=${from}`}
     >
-      console.log("Ashima......", id, name, from);
       <div className="plate">
         <Image
           src={artwork(id)}

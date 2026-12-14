@@ -11,14 +11,16 @@ export default async function PokemonDetails({
   if (typeof id !== "string" || !/^[1-9]\d{0,5}$/.test(id)) notFound();
   const pokemon = await detail(Number(id));
   if (!pokemon) notFound();
-  const random = from === "random";
+  const returnTo =
+    from === "random"
+      ? { href: "/random-pokemon", label: "random Pokémon" }
+      : from === "favourite"
+        ? { href: "/favourite-pokemon", label: "favourite Pokémon" }
+        : { href: "/pokemon-list", label: "Pokémon list" };
   return (
     <>
-      <Link
-        className="back"
-        href={random ? "/random-pokemon" : "/pokemon-list"}
-      >
-        ← Back to {random ? "random Pokémon" : "Pokémon list"}
+      <Link className="back" href={returnTo.href}>
+        ← Back to {returnTo.label}
       </Link>
       <article className="details">
         <div className="plate">
@@ -36,7 +38,6 @@ export default async function PokemonDetails({
           <h1>{pokemon.name}</h1>
           <h2>Abilities</h2>
           <ul>
-            console.log("Ashima......", pokemon.abilities);
             {pokemon.abilities.map(({ ability }) => (
               <li key={ability.name}>{ability.name.replaceAll("-", " ")}</li>
             ))}
